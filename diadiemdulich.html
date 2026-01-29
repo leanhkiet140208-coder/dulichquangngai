@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Du lịch Quảng Ngãi</title>
+    <style>
+		* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: white;
+            color: #222;
+			padding-top: 0px;
+        }
+        header {
+            background: linear-gradient(45deg, #5a2cff, #8e2de2);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+			position: relative; 
+            z-index: 2; 
+        }
+            nav {
+    background: #222;
+    padding: 12px;
+    text-align: center;
+}
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #8e2de2;
+        }
+        section {
+            padding: 20px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #5a2cff;
+        }
+        ul li {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .music-list table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .music-list th {
+            background: #5a2cff;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+        }
+        .music-list td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+        .music-list tr:hover {
+            background: #f3f0ff;
+        }
+            header {
+    background-image: url('quangngaitravel.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 30vh;
+    min-height: 300px;
+
+    color: white;
+    text-align: center;
+
+    position: relative;   /* hoặc xóa position */
+    z-index: 1;
+}
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3); 
+            z-index: 1;
+        }
+        
+        header p {
+            position: relative;
+            z-index: 2;
+            margin: 10px 0;
+            font-weight: 500;
+            font-size: 16px;
+        }
+    footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+		#redirect-message-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: white; /* Màu xanh nhạt */
+    color: #0c5460; /* Màu chữ */
+    display: none; /* Mặc định ẩn */
+    font-weight: bold;
+    text-align: center;
+}
+/* Dropdown menu */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 200px;
+    display: none;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.dropdown-menu a:hover {
+    background: #5a2cff;
+    color: white;
+}
+
+/* Hover để hiện dropdown */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/* Thanh tìm kiếm gọn gàng */
+.search-bar {
+    padding: 10px 0;
+}
+
+.search-box {
+     max-width: 320px;     /* độ dài thanh tìm kiếm */
+    height: 34px;         /* chiều cao */
+    margin-left: auto;   /* đẩy sang phải */
+    margin-right: 20px;  /* cách mép phải */
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 30px;
+    padding: 6px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-box .icon {
+    font-size: 20px;
+    margin-right: 8px;
+    color: #777;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+.nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.place {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.place img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.place-info h3 {
+    margin-bottom: 8px;
+    color: #5a2cff;
+}
+
+.place-info .address {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.place-info p {
+    line-height: 1.6;
+}
+* Reset bộ đếm */
+.place-list {
+    counter-reset: place-counter;
+}
+
+/* Mỗi địa điểm */
+.place {
+    counter-increment: place-counter;
+    position: relative;
+    overflow: visible;
+}
+
+/* Số thứ tự trang trí */
+.place::before {
+    content: counter(place-counter);
+    position: absolute;
+    top: -14px;
+    left: -14px;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #5a2cff, #8e2de2);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 16px;
+
+    box-shadow: 0 6px 15px rgba(90,44,255,0.35);
+    z-index: 5;
+}
+
+/* Hiệu ứng hover */
+.place:hover::before {
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+.place {
+    scroll-margin-top: 80px; /* menu ~60px + 20px */
+}
+
+	</style>
+</head>
+<body>
+    <header>
+        <h1>Du lịch và ẩm thực tỉnh Quảng Ngãi</h1>
+        <p>Khám phá địa điểm du lịch,ẩm thực ở Quảng Ngãi mọi lúc, mọi nơi</p>
+    </header>
+    <div class="nav-wrapper">
+    <nav>
+        <a href="quangngaitravel.html">Trang chủ</a>               
+        <a href="#lienhe">Liên hệ</a>
+<a href="gioithieu.html">Giới thiệu</a>
+        <div class="dropdown">
+            <a href="#gioithieu">Địa điểm ▾</a>
+            <div class="dropdown-menu">
+                <a href="diadiemdulich.html#diadiem">Địa điểm nổi bật</a>
+                <a href="diadiemdulich.html#tomtat">Danh sách địa điểm</a>
+            </div>
+        </div>
+		<div class="dropdown">
+            <a href="amthuc.html">Ẩm thực ▾</a>
+            <div class="dropdown-menu">
+                <a href="amthuc.html#amthuc">Món ăn nổi bật</a>
+                <a href="amthuc.html#tomtatmon">Danh sách món ăn</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-bar">
+        <div class="search-box">
+            <span class="icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm địa điểm, thông tin...">
+        </div>
+    </div>
+</div>
+	<section id="diadiem" class="place-list">
+    <h2>Địa điểm du lịch Quảng Ngãi</h2>
+<div class="place" id="lyson">
+        <div class="place-info">
+            <h3>Đảo Lý Sơn</h3>
+            <p class="address">📍 Huyện đảo thuộc tỉnh Quảng Ngãi, miền Trung Việt Nam.</p>
+            <p>
+                Theo truyền thuyết, đảo Lý Sơn ở Quảng Ngãi là một phần của vùng núi Trà Bồng trôi dạt ở biển Đông. Trong khi đó, các nhà địa chất cho biết hòn đảo được hình thành cách đây vài triệu năm từ sự phun trào của các dòng nham thạch của núi lửa. Hiện nay, trên đỉnh núi Thới Lới vẫn còn miệng núi lửa - nay là hồ chứa nước ngọt tự nhiên. Những hang động, cổng đá, lớp trầm tích nham thạch xếp nếp được hình thành bởi sự xâm thực của nước biển. 
+            </p>
+			<br>
+			<p>Đảo Lý Sơn tỉnh Quảng Ngãi là một di tích lịch sử lâu đời, gắn liền với hoạt động bảo vệ chủ quyền biển đảo của nước ta. Lý Sơn chính là nơi phát tích của Hải đội Hoàng Sa - đây là đội quân bảo vệ chủ quyền trên 2 quần đảo Trường Sa và Hoàng Sa từ thời chúa Nguyễn</p>
+        </div>
+		<img src="lyson.jpg" alt="Đảo Lý Sơn">
+    </div>
+<div class="place" id="phamvandong">
+        <div class="place-info">
+            <h3>Khu Lưu niệm Thủ tướng Phạm Văn Đồng</h3>
+            <p class="address">📍 QL1A, Đức Tân, Mộ Đức, Quảng Ngãi</p>
+            <p>
+                Địa điểm du lịch Quảng Ngãi này được biết đến là khu lưu niệm của vị cố thủ tướng Phạm Văn Đồng được nhân dân yêu mến. Tại đây bạn sẽ được khám phá nhiều kỷ vật, những món đồ có giá trị lịch sử cũng như hiểu thấu được cuộc sống của một nhân vật truyền kỳ. 
+            </p>
+        </div>
+		<img src="luuniem.jpg" alt="Khu Lưu niệm Thủ tướng Phạm Văn Đồng">
+    </div>
+    <div class="place" id="sahuynh">
+        <div class="place-info">
+            <h3>Đồng muối Sa Huỳnh</h3>
+            <p class="address">📍 Xã Phổ Thạnh, huyện Đức Phổ, Quảng Ngãi</p>
+            <p>
+                Cánh đồng muối vốn đã nổi tiếng từ lâu nhờ những hình ảnh nghệ thuật của các nhiếp ảnh gia tài ba. Đồng muối Sa Huỳnh cũng là vựa muối quan trọng của miền Trung, từ lâu đã đi vào thơ ca văn học dân tộc. 
+            </p>
+        </div>
+
+        <img src="dong-muoi-sa-huynh-3.jpg" alt="Đồng muối Sa Huỳnh">
+    </div>
+	<div class="place" id="khehai">
+        <div class="place-info">
+            <h3>Biển Khe Hai</h3>
+            <p class="address">📍 Bình Sơn, Quảng Ngãi</p>
+            <p>
+                Biển Khe Hai vẫn thường được mô tả như hình lưỡi liềm với dải cát trắng. Vào những ngày hè nóng này, khung cảnh đàn chim bay về làm tổ cùng khung cảnh bình yên nơi đây có sức thu hút du khách vô cùng mạnh mẽ. 
+            </p>
+        </div>
+
+        <img src="dong-muoi-sa-huynh-3.jpg" alt="Đồng muối Sa Huỳnh">
+    </div>
+    <div class="place" id="suoichi">
+        <div class="place-info">
+            <h3>Khu du lịch Suối Chí</h3>
+            <p class="address">📍 Xã Hành Tín Đông, Nghĩa Hành, Quảng Ngãi</p>
+            <p>
+                Khu du lịch Suối Chí nằm ẩn mình trong khu rừng nguyên sinh với dòng suối hiền hòa chảy róc rách quanh năm. Đây cũng là điểm tham quan hàng đầu để chúng ta có thể trải nghiệm không gian thiên nhiên và tận hưởng những trò chơi giải trí bất tận. 
+            </p>
+        </div>
+		<img src="suoichi.jpg" alt="Suối Chí">
+    </div>
+	<div class="place" id="minhlong">
+        <div class="place-info">
+            <h3>🔥 BẬP BÙNG LỬA TRẠI CÙNG 𝐓𝐡𝐚́𝐜 𝐓𝐫𝐚̆́𝐧𝐠 Minh Long! 🔥</h3>
+            <p class="address">📍 Thanh An, quận Minh Long, Quảng Ngãi</p>
+            <p>
+			Hòa mình vào không khí ấm áp và vui vẻ tại 𝐓𝐡𝐚́𝐜 𝐓𝐫𝐚̆́𝐧𝐠! Những buổi tối tuyệt vời với lửa trại bập bùng, những phút giây thư giãn và kết nối cùng bạn bè, người thân, không gì tuyệt vời hơn khi được trải nghiệm cùng thiên nhiên!
+</p>
+<br>
+              <p>  Ngọn thác đổ từ độ cao 40m xuống vách núi trong rừng mang đến hình ảnh bọt tung trắng xóa vô cùng nên thơ, kỳ vĩ.  Hẳn khách du lịch Quảng Ngãi nào thưởng ngoạn khung cảnh tuyệt mỹ ấy, ngâm mình trong làn nước mát thác Minh Long cũng sẽ nhớ mãi không quên. 
+            </p>
+        </div>
+		<img src="thactrang.jpg" alt="𝐓𝐡𝐚́𝐜 𝐓𝐫𝐚̆́𝐧𝐠 Minh Long">
+    </div>
+	<div class="place" id="baidua">
+        <div class="place-info">
+            <h3>Bãi Dừa Tư Nghĩa</h3>
+            <p class="address">📍 Huyện Tư Nghĩa, Quảng Ngãi</p>
+            <p>
+                Sự đa dạng cùng diện tích rộng lớn của những cây dừa ở đây đã mang đến một khung cảnh thu hút khách du lịch Quảng Ngãi hơn bao giờ hết. Tại Bãi Dừa Tư Nghĩa bạn sẽ được thưởng thức những trái dừa tươi thơm ngon, ngắm nhìn một màu xanh trước mắt, gợi nhớ về tuổi thơ cùng nhiều trò chơi vui nhộn. 
+            </p>
+        </div>
+		<img src="diadiem_1746521049.jpg" alt="Bãi Dừa Tư Nghĩa">
+    </div>
+	<div class="place" id="buihui">
+        <div class="place-info">
+            <h3>Thảo nguyên Bùi Hui – Thảo nguyên “trên mây” siêu ấn tượng ở Quảng Ngãi</h3>
+            <p class="address">📍 Xã Ba Trang, huyện Ba Tơ, tỉnh Quảng Ngãi</p>
+            <p>
+                Thảo nguyên Bùi Hui – Thảo nguyên “trên mây” siêu ấn tượng ở Quảng Ngãi
+Bùi Hui là một thảo nguyên mênh mông nằm trên độ cao gần 700m so với mặt nước biển, thuộc xã Ba Trang, huyện Ba Tơ, tỉnh Quảng Ngãi và cách trung tâm thành phố Quảng Ngãi khoảng 60km về phía Tây Nam.
+Trên bản đồ du lịch thì đây có lẽ là địa điểm còn khá mới mẻ nhưng với những phượt thủ và team mê xê dịch thì thảo nguyên Bùi Hui lại là điểm đến dã ngoại cực kỳ quen thuộc và hấp dẫn trong những ngày cuối tuần.
+            </p>
+        </div>
+		<img src="buihui.jpg" alt="Thảo nguyên Bùi Hui">
+    </div>
+	<div class="place" id="langan">
+        <div class="place-info">
+            <h3>Mũi Ba Làng An</h3>
+            <p class="address">📍 Huyện Bình Sơn, Quảng Ngãi</p>
+            <p>
+               Địa điểm du lịch Quảng Ngãi này còn được biết đến với cái tên khác là Ba Tân Gân. Bãi biển nơi đây vẫn còn giữ được nguyên vẹn nét hoang sơ, khiến bất cứ ai ghé thăm cũng cảm nhận được vẻ bình yên khác biệt. 
+            </p>
+        </div>
+		<img src="balang.webp" alt="Mũi Ba Làng An">
+    </div>
+	<div class="place" id="violak">
+        <div class="place-info">
+            <h3>Đèo Vi Ô Lắc</h3>
+            <p class="address">📍 Vùng giáp ranh giữa huyện Kon Plông, tỉnh Kon Tum và huyện Ba Tơ, tỉnh Quảng Ngãi</p>
+            <p>
+                Đèo nằm ở khu vực giáp ranh giữa huyện huyện Kon Plông tỉnh Kon Tum và huyện Ba Tơ tỉnh Quảng Ngãi.Với chiều dài khoảng 30-50km và đỉnh cao 1.300m, đèo nổi tiếng với cảnh quan mây ngàn, ruộng bậc thang và các khúc cua tay áo, là điểm săn mây và phượt hấp dẫn Cung đường đèo thơ mộng cùng không khí mát lành sẽ mang đến một khung cảnh tuyệt mỹ để chúng ta khám phá. 
+            </p>
+        </div>
+		<img src="violak.jpg" alt="Đèo Vi Ô Lắc">
+    </div>
+	
+</section>
+
+   <section id="tomtat-wrapper">
+    <div id="tomtat" class="music-list">
+    <h2>📌 Bảng tóm tắt các địa điểm du lịch</h2>
+
+    <table>
+        <tr>
+            <th>STT</th>
+            <th>Tên địa điểm</th>
+            <th>Khu vực</th>
+        </tr>
+
+        <tr class="summary-row" data-target="lyson">
+            <td>1</td>
+            <td>Đảo Lý Sơn</td>
+            <td>Huyện đảo Lý Sơn</td>
+        </tr>
+
+        <tr class="summary-row" data-target="phamvandong">
+            <td>2</td>
+            <td>Khu lưu niệm Phạm Văn Đồng</td>
+            <td>Mộ Đức</td>
+        </tr>
+
+        <tr class="summary-row" data-target="sahuynh">
+            <td>3</td>
+            <td>Đồng muối Sa Huỳnh</td>
+            <td>Đức Phổ</td>
+        </tr>
+
+        <tr class="summary-row" data-target="khehai">
+            <td>4</td>
+            <td>Biển Khe Hai</td>
+            <td>Bình Sơn</td>
+        </tr>
+		<tr class="summary-row" data-target="suoichi">
+            <td>5</td>
+            <td>Khu du lịch Suối Chí</td>
+            <td>Nghĩa Hành</td>
+        </tr>
+		<tr class="summary-row" data-target="minhlong">
+            <td>6</td>
+            <td>𝐓𝐡𝐚́𝐜 𝐓𝐫𝐚̆́𝐧𝐠 Minh Long</td>
+            <td>Minh Long</td>
+        </tr>
+		<tr class="summary-row" data-target="baidua">
+            <td>7</td>
+            <td>Bãi Dừa Tư Nghĩa</td>
+            <td>Tư Nghĩa</td>
+        </tr>
+		<tr class="summary-row" data-target="buihui">
+            <td>8</td>
+            <td>Thảo nguyên Bùi Hui </td>
+            <td>Ba Tơ</td>
+        </tr>
+		<tr class="summary-row" data-target="langan">
+            <td>9</td>
+            <td>Mũi Ba Làng An</td>
+            <td>Bình Sơn</td>
+        </tr>
+		<tr class="summary-row" data-target="violak">
+            <td>10</td>
+            <td>Đèo Vi Ô Lắc</td>
+            <td>Giáp ranh giữa huyện Kon Plông, tỉnh Kon Tum và huyện Ba Tơ, tỉnh Quảng Ngãi</td>
+        </tr>
+    </table>
+	</div>
+</section>
+
+
+    <section id="lienhe">
+        <h2>Liên hệ</h2>
+        <p>Email: dulichquangngai1248@.com</p>
+        <p>Hotline: 18001248</p>
+        <p>Địa chỉ: Xã Lân Phong-Mộ Đức-Quảng Ngãi</p>
+    </section>
+
+    <footer>
+        <p>📩 Liên hệ:dulichquangngai1248@.com | ☎️ 18001248</p>
+        <p>© Du lịch Quảng Ngãi - All rights reserved</p>
+    </footer>
+	</div>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const places = document.querySelectorAll(".place");
+
+    searchInput.addEventListener("input", function () {
+        const keyword = searchInput.value.toLowerCase().trim();
+
+        places.forEach(place => {
+            const text = place.innerText.toLowerCase();
+            place.style.display = text.includes(keyword) ? "flex" : "none";
+        });
+    });
+</script>
+<script>
+    document.querySelectorAll(".summary-row").forEach(row => {
+        row.addEventListener("click", function () {
+            const targetId = this.dataset.target;
+            const target = document.getElementById(targetId);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    });
+</script>
+	</body>
+</html>

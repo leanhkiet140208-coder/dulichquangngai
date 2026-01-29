@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Du lịch Quảng Ngãi</title>
+    <style>
+		* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: white;
+            color: #222;
+			padding-top: 0px;
+        }
+        header {
+            background: linear-gradient(45deg, #5a2cff, #8e2de2);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+			position: relative; 
+            z-index: 2; 
+        }
+            nav {
+    background: #222;
+    padding: 12px;
+    text-align: center;
+}
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #8e2de2;
+        }
+        section {
+            padding: 20px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #5a2cff;
+        }
+        ul li {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .music-list table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .music-list th {
+            background: #5a2cff;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+        }
+        .music-list td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+        .music-list tr:hover {
+            background: #f3f0ff;
+        }
+            header {
+    background-image: url('quangngaitravel.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 30vh;
+    min-height: 300px;
+
+    color: white;
+    text-align: center;
+
+    position: relative;   /* hoặc xóa position */
+    z-index: 1;
+}
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3); 
+            z-index: 1;
+        }
+        
+        header p {
+            position: relative;
+            z-index: 2;
+            margin: 10px 0;
+            font-weight: 500;
+            font-size: 16px;
+        }
+    footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+		#redirect-message-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: white; /* Màu xanh nhạt */
+    color: #0c5460; /* Màu chữ */
+    display: none; /* Mặc định ẩn */
+    font-weight: bold;
+    text-align: center;
+}
+/* Dropdown menu */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 200px;
+    display: none;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.dropdown-menu a:hover {
+    background: #5a2cff;
+    color: white;
+}
+
+/* Hover để hiện dropdown */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/* Thanh tìm kiếm gọn gàng */
+.search-bar {
+    padding: 10px 0;
+}
+
+.search-box {
+     max-width: 320px;     /* độ dài thanh tìm kiếm */
+    height: 34px;         /* chiều cao */
+    margin-left: auto;   /* đẩy sang phải */
+    margin-right: 20px;  /* cách mép phải */
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 30px;
+    padding: 6px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-box .icon {
+    font-size: 20px;
+    margin-right: 8px;
+    color: #777;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+.nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+	</style>
+</head>
+<body>
+    <header>
+        <h1>Du lịch Quảng Ngãi</h1>
+        <p>Khám phá địa điểm du lịch ở Quảng Ngãi mọi lúc, mọi nơi</p>
+    </header>
+    <div class="nav-wrapper">
+    <nav>
+        <a href="quangngaitravel.html">Trang chủ</a>               
+        <a href="#lienhe">Liên hệ</a>
+<a href="gioithieu.html">Giới thiệu</a>
+        <div class="dropdown">
+            <a href="#gioithieu">Địa điểm ▾</a>
+            <div class="dropdown-menu">
+                <a href="diadiemdulich.html#diadiem">Địa điểm nổi bật</a>
+                <a href="diadiemdulich.html#tomtat">Danh sách địa điểm</a>
+            </div>
+        </div>
+		<div class="dropdown">
+            <a href="amthuc.html">Ẩm thực ▾</a>
+            <div class="dropdown-menu">
+                <a href="amthuc.html#amthuc">Món ăn nổi bật</a>
+                <a href="amthuc.html#tomtatmon">Danh sách món ăn</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-bar">
+        <div class="search-box">
+            <span class="icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm địa điểm, thông tin...">
+        </div>
+    </div>
+</div>
+	<section id="gioithieu">
+    <h2>Tổng quan về Tỉnh Quảng Ngãi</h2>
+
+    <p>
+        Quảng Ngãi là một tỉnh ven biển nằm ở cửa ngõ vùng Kinh tế trọng điểm miền Trung,
+        sở hữu vị trí chiến lược quan trọng và bề dày lịch sử – văn hóa lâu đời.
+    </p>
+
+    <h3>1. Vị thế và Địa lý</h3>
+    <ul>
+        <li><b>Vị trí:</b> giáp tỉnh Quảng Nam ở phía Bắc, Bình Định ở phía Nam, Kon Tum ở phía Tây và hướng mặt ra Biển Đông ở phía Đông.</li>
+        <li><b>Địa hình:</b> Chuyển tiếp từ dãy Trường Sơn xuống đồng bằng ven biển, tạo nên hệ thống sông ngòi dày đặc với hai dòng sông lớn là Sông Trà Khúc và Sông Vệ.</li>
+        <li><b>Sông ngòi:</b> Bao gồm thành phố Quảng Ngãi, thị xã Đức Phổ và các huyện bình nguyên, miền núi cùng huyện đảo Lý Sơn – tiền tiêu quan trọng của Tổ quốc.</li>
+    </ul>
+<div style="text-align: center;">
+    <video width="600" height="350" poster="vitridiali.webp" controls>
+  <source src="vitridiali.mp4" type="video/mp4"></video>
+    </video>
+</div>
+    <h3>2. Dấu ấn Lịch sử – Văn hóa</h3>
+    <p>
+        Quảng Ngãi là nơi hội tụ và giao thoa của những nền văn hóa lớn:
+    </p>
+	<br>
+	<p>Văn hóa Sa Huỳnh: Một trong ba cái nôi văn minh cổ xưa của Việt Nam với những mộ chum và trang sức tinh xảo.
+	</p>
+	<br>
+	<p>Di sản Chăm Pa: Hệ thống các đền tháp và thành cổ còn sót lại minh chứng cho một thời kỳ rực rỡ.
+	</p>
+	<br>
+	<p>Hào khí cách mạng: Vùng đất giàu truyền thống yêu nước với những địa danh đi vào sử sách như Ba Tơ, Sơn Mỹ và đội hùng binh Hoàng Sa kiêm quản Trường Sa năm xưa.
+	</p>
+    <div style="text-align:center;">
+    <img src="ditich.jpg" alt="Đảo Lý Sơn" width="500">
+</div>
+ <h3>3. Con người Quảng Ngãi</h3>
+    <p>
+        Người dân xứ Quảng nổi tiếng với đức tính cần cù, bộc trực và hiếu học. Sự rắn rỏi của con người nơi đây được tôi luyện qua bao đời nắng gió, nhưng ẩn sau đó là lòng hiếu khách, chân thành và sự gắn kết cộng đồng mạnh mẽ.
+    </p>
+	 <h3>4. Tiềm năng Phát triển Kinh tế</h3>
+    <p>
+       Hiện nay, Quảng Ngãi đang chuyển mình mạnh mẽ thành một trung tâm công nghiệp lớn của cả nước:
+    </p>
+	<br>
+	<p>Khu kinh tế Dung Quất: Trọng điểm là Nhà máy lọc dầu đầu tiên của Việt Nam, tạo động lực thúc đẩy kinh tế vùng.
+	</p>
+	<br>
+	<p>Kinh tế biển: Phát triển mạnh mẽ dịch vụ cảng biển, logistics và đánh bắt xa bờ.
+	</p>
+	<div style="text-align: center;">
+    <video width="600" height="auto" poster="tiemnang.png" controls>
+  <source src="tiemnang.mp4" type="video/mp4"></video>
+</div>
+</section>
+<br>
+    
+
+    <section id="lienhe">
+        <h2>Liên hệ</h2>
+        <p>Email: dulichquangngai1248@.com</p>
+        <p>Hotline: 18001248</p>
+        <p>Địa chỉ: Xã Lân Phong-Mộ Đức-Quảng Ngãi</p>
+    </section>
+
+    <footer>
+        <p>📩 Liên hệ:dulichquangngai1248@.com | ☎️ 18001248</p>
+        <p>© Du lịch Quảng Ngãi - All rights reserved</p>
+    </footer>
+	</div>
+<script>
+    const searchInput = document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup", function () {
+        let filter = searchInput.value.toLowerCase();
+        let sections = document.querySelectorAll("section");
+
+        sections.forEach(section => {
+            let text = section.innerText.toLowerCase();
+            section.style.display = text.includes(filter) ? "block" : "none";
+        });
+    });
+</script>	
+	</body>
+</html>

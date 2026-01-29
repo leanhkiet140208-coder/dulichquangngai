@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Du lịch Quảng Ngãi</title>
+    <style>
+		* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: white;
+            color: #222;
+			padding-top: 0px;
+        }
+        header {
+            background: linear-gradient(45deg, #5a2cff, #8e2de2);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+			position: relative; 
+            z-index: 2; 
+        }
+            nav {
+    background: #222;
+    padding: 12px;
+    text-align: center;
+}
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #8e2de2;
+        }
+        section {
+            padding: 20px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+        h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            color: #5a2cff;
+        }
+        ul li {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .music-list table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .music-list th {
+            background: #5a2cff;
+            color: white;
+            padding: 12px;
+            font-size: 18px;
+        }
+        .music-list td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+        .music-list tr:hover {
+            background: #f3f0ff;
+        }
+            header {
+    background-image: url('quangngaitravel.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 30vh;
+    min-height: 300px;
+
+    color: white;
+    text-align: center;
+
+    position: relative;   /* hoặc xóa position */
+    z-index: 1;
+}
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.3); 
+            z-index: 1;
+        }
+        
+        header p {
+            position: relative;
+            z-index: 2;
+            margin: 10px 0;
+            font-weight: 500;
+            font-size: 16px;
+        }
+    footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        footer p {
+            margin: 5px 0;
+        }
+		#redirect-message-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: white; /* Màu xanh nhạt */
+    color: #0c5460; /* Màu chữ */
+    display: none; /* Mặc định ẩn */
+    font-weight: bold;
+    text-align: center;
+}
+/* Dropdown menu */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #222;
+    min-width: 200px;
+    display: none;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.dropdown-menu a:hover {
+    background: #5a2cff;
+    color: white;
+}
+
+/* Hover để hiện dropdown */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+/* Thanh tìm kiếm gọn gàng */
+.search-bar {
+    padding: 10px 0;
+}
+
+.search-box {
+     max-width: 320px;     /* độ dài thanh tìm kiếm */
+    height: 34px;         /* chiều cao */
+    margin-left: auto;   /* đẩy sang phải */
+    margin-right: 20px;  /* cách mép phải */
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 30px;
+    padding: 6px 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.search-box .icon {
+    font-size: 20px;
+    margin-right: 8px;
+    color: #777;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+.nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.place {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.place img {
+    width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.place-info h3 {
+    margin-bottom: 8px;
+    color: #5a2cff;
+}
+
+.place-info .address {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.place-info p {
+    line-height: 1.6;
+}
+* Reset bộ đếm */
+.place-list {
+    counter-reset: place-counter;
+}
+
+/* Mỗi địa điểm */
+.place {
+    counter-increment: place-counter;
+    position: relative;
+    overflow: visible;
+}
+
+/* Số thứ tự trang trí */
+.place::before {
+    content: counter(place-counter);
+    position: absolute;
+    top: -14px;
+    left: -14px;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #5a2cff, #8e2de2);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: 16px;
+
+    box-shadow: 0 6px 15px rgba(90,44,255,0.35);
+    z-index: 5;
+}
+
+/* Hiệu ứng hover */
+.place:hover::before {
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+.place {
+    scroll-margin-top: 80px; /* menu ~60px + 20px */
+}
+
+	</style>
+</head>
+<body>
+    <header>
+        <h1>Du lịch và ẩm thực tỉnh Quảng Ngãi</h1>
+        <p>Khám phá địa điểm du lịch,ẩm thực ở Quảng Ngãi mọi lúc, mọi nơi</p>
+    </header>
+    <div class="nav-wrapper">
+    <nav>
+        <a href="quangngaitravel.html">Trang chủ</a>               
+        <a href="#lienhe">Liên hệ</a>
+<a href="gioithieu.html">Giới thiệu</a>
+        <div class="dropdown">
+            <a href="#gioithieu">Địa điểm ▾</a>
+            <div class="dropdown-menu">
+                <a href="diadiemdulich.html#diadiem">Địa điểm nổi bật</a>
+                <a href="diadiemdulich.html#tomtat">Danh sách địa điểm</a>
+            </div>
+        </div>
+		<div class="dropdown">
+            <a href="amthuc.html">Ẩm thực ▾</a>
+            <div class="dropdown-menu">
+                 <a href="amthuc.html#amthuc">Món ăn nổi bật</a>
+                <a href="amthuc.html#tomtatmon">Danh sách món ăn</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-bar">
+        <div class="search-box">
+            <span class="icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Tìm kiếm địa điểm, thông tin...">
+        </div>
+    </div>
+</div>
+<section id="amthuc" class="place-list">
+    <section id="gioithieu">
+        <h2>Giới thiệu </h2>
+        <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+">"Văn hóa ẩm thực là yếu tố quan trọng góp phần thu hút du khách đến với địa phương. Văn hóa ẩm thực được chắt lọc qua các món ăn, đồ uống đặc trưng. Thưởng thức các món ăn cũng là dịp để du khách trải nghiệm những khía cạnh văn hóa truyền thống. Quảng Ngãi là địa phương có đầy đủ điều kiện và khả năng để phát triển thương hiệu du lịch thông qua ẩm thực, xuất phát từ những đặc điểm về địa lý, dân tộc... Ẩm thực của Quảng Ngãi rất đa dạng, phong phú, tập hợp đầy đủ tinh hoa văn hóa ẩm thực của các miền biển, đồng bằng và miền núi".
+Top 10 món đặc sản Quảng Ngãi siêu hấp dẫn phải thử qua</p>
+    </section>
+	<h2>Các món ăn nổi tiếng ở tỉnh Quảng Ngãi</h2>
+<div class="place" id="keoguong">
+        <div class="place-info">
+            <h3>Kẹo gương</h3>
+            <p class="address">Nơi có thể mua: Cơ Sở Sx Kẹo Gương Phước Yến – 267 Trần Hưng Đạo, TP Quảng Ngãi;cửa hàng Phượng Hoàng – 245 Trần Hưng Đạo, TP Quảng Ngãi (cửa loài hàng đặc sản địa phương) ;các sạp đặc sản ở khu phố Trần Hưng Đạo – nơi bán nhiều loại kẹo gương truyền thống </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+               Kẹo gương là món đặc sản Quảng Ngãi được nhiều du khách chọn mua làm qua cho người thân, bạn bè sau mỗi chuyến đi. Sở dĩ có tên gọi là kẹo gương, vì loại kẹo này trong như pha lê, mỏng, dễ vỡ với màu vàng ươm bắt mắt. Kẹo sử dụng nguyên liệu từ mạch nha, đường cát, đậu phộng… và qua khá nhiều các bước chế biến khác nhau đòi hỏi sự kỹ lưỡng, công phu để có thành quả những miếng kẹo gương giòn tan.
+            </p>
+        </div>
+		<img src="keoguong.jpg" alt="Kẹo gương">
+    </div>
+<div class="place" id="don">
+        <div class="place-info">
+            <h3>Các món ăn làm từ con don.</h3>
+            <p class="address">Các quán ăn:Quán Don Quảng Ngãi - Đặc Sản Miền Trung Nổi Tiếng – 26 Võ Thị Sáu, Chánh Lộ;đặc Sản Quảng Ngãi - Don Cổ Lũy Cô Thôn – hẻm 319 Lê Lợi, Nghĩa Lộ;don Sông Trà – 119 Chu Văn An, Nghĩa Lộ</p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Don là một loài nhuyễn thể, vỏ có hai mảnh hình dẹt và dài chỉ hơn 1cm. Bên trong phần thịt có màu vàng nhạt và độ ngọt thanh tự nhiên. Don thường sống ở sông Trà và sông Vệ (tỉnh Quảng Ngãi) nên từ lâu đã trở thành nguyên liệu để chế biến ra các món đặc sản phổ biến tại Quảng Ngãi. Tại đây don được chế biến thành kiểu xào hành hay nấu cháo, nấu canh rau cải, canh rau muống… Bên cạnh đó nước luộc don được làm thành nước dùng để chấm bánh tráng nướng. 
+            </p>
+        </div>
+		<img src="don.jpg" alt="Món ăn từ don">
+    </div>
+    <div class="place" id="rambap">
+        <div class="place-info">
+            <h3>Ram bắp</h3>
+            <p class="address">Ram bắp – 786 Quang Trung, Nghĩa Chánh Nam;quán Cô Nhỏ Ram Bắp Vịt Lộn / Bún Nem Lụi Phú Yên – 2 Lê Lợi, Chánh Lộ;quán Ram bắp Ba Tư – đường Lê Lợi (Quảng Ngãi 76)</p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Ram bắp là món ăn đặc sản nổi tiếng với người miền Trung, đặc biệt tại Quảng Ngãi, món ăn chính là niềm tự hào của người dân nơi đây. Nguyên liệu chính để làm ram bắp là bắp non. Bắp non được xước nhỏ, thêm các gia vị và đặc biệt phải có lá hẹ (hoặc có thể thay thế bằng hành lá) và hành củ. Sau đó dùng bánh tráng gói thành từng gói ram nhỏ tròn, rồi đem chiên trên chảo dầu nóng đến khi ram chín giòn, vàng đều thì vớt ra để cho ráo dầu. Ram giòn tan, có vị ngọt bùi của bắp và hương thơm dịu của hành hẹ, hạt tiêu. Ram bắp được ăn kèm với các loại rau sống thanh mát, bánh tráng và nước mắm tỏi ớt chua ngọt.
+            </p>
+        </div>
+
+        <img src="rambap.jpg" alt="Ram bắp">
+    </div>
+	<div class="place" id="banhbo">
+        <div class="place-info">
+            <h3>Bánh bó</h3>
+            <p class="address">Chợ Quảng Ngãi – sạp bánh bó truyền thống tại 219 Nguyễn Bá Loan ;chợ Thu Xà (Tư Nghĩa) – khu chợ đặc sản nơi locals hay mua bánh bó ;bánh bó quán/dân địa phương bán trong lễ Tết – tìm tại các chợ nông thôn xung quanh TP Quảng Ngãi </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Bánh bó được làm từ các nguyên liệu đơn giản như cà chua, cà rốt, chuối ép, gừng, dứa và nếp. Sau khi giã nếp thành bột, người ta sẽ rim các nguyên liệu khác với đường trên lửa nhỏ cho săn lại. Cuối cùng lấy bột và toàn bộ nguyên liệu bó lại thành một cây. Bánh bó có vị ngọt thanh, béo bùi, là món đặc sản Quảng Ngãi thường thấy trong dịp Tết.
+            </p>
+        </div>
+
+        <img src="banhbo.jpg" alt="Bánh bó">
+    </div>
+    <div class="place" id="bunca">
+        <div class="place-info">
+            <h3>Bún cá ngừ um</h3>
+            <p class="address">Quán bún cá Cô Ba – Đường Nguyễn Nghiêm, TP Quảng Ngãi ;quán bún cá Mỹ Lệ – Ẩm thực xứ Quảng – 73 Lê Đại Hành, TP Quảng Ngãi ;bún cá ngừ um Phan Đăng Lưu – Phan Đăng Lưu, TP Quảng Ngãi, nhiều quán địa phương bán ngon </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Với người dân Quảng Ngãi, món bún cá ngừ um từ lâu đã trở thành món ăn quen thuộc. Cá ngừ ở vùng biển Quảng Ngãi lúc nào cũng tươi ngon, có thịt ngọt và chắc. Một tô bún cá ngừ chỉ có vài lát cá ngừ tươi um với dứa, ăn cùng với bún tươi, rau sống và chén mắm ớt cũng khiến nhiều du khách say mê. Ăn kèm bún cá ngừ um nóng hổi với rau sống gồm xà lách, bắp chuối thái mỏng, vài cọng húng quế và một ít giá sống. Khi ăn, bạn sẽ cảm nhận được vị hơi chua của nước dùng, vị cay nồng của ớt bột, cùng miếng cá ngừ kho thơm, béo hòa quyện trong bún tươi và rau sống. 
+            </p>
+        </div>
+		<img src="bunca.jpg" alt="Bún cá ngừ um">
+    </div>
+	<div class="place" id="toi">
+        <div class="place-info">
+            <h3>Tỏi Lý Sơn</h3>
+            <p class="address">Đặc sản DORI – Tỏi đen Lý Sơn – Cảng cá Lý Sơn ;nông sản Tỏi Lý Sơn – Bắc Sơn – 41 Bắc Sơn, Lý Sơn ;các cửa hàng nông sản ở đảo Lý Sơn – bán nguyên củ tỏi tươi và tỏi đen </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+			Tỏi Lý Sơn nổi tiếng khắp nơi ở Việt Nam. Đây là loại tỏi nhỏ, có mùi thơm, săn chắc và hỗ trợ chữa trị được rất nhiều bệnh lý và đem lại giá trị kinh tế cao cho người dân. Tỏi Lý Sơn được trồng nhiều trên huyện đảo Lý Sơn (tỉnh Quảng Ngãi). Tỏi không chỉ được dùng trong chế biến để gia tăng mùi vị cho các món ăn mà còn có thể ngâm với giấm, với đường hoặc ăn sống trực tiếp. Đến Lý Sơn, bạn có thể mua tỏi để làm quà cho người thân và bạn bè.
+</p>      
+        </div>
+		<img src="toi.jpg" alt="Tỏi Lý Sơn">
+    </div>
+	<div class="place" id="cabong">
+        <div class="place-info">
+            <h3>Cá bống sông Trà kho</h3>
+            <p class="address">Các cửa hàng hải sản/đặc sản ở chợ Quảng Ngãi – bán cá bống kho & đóng hộp ;quán hải sản/sạp cá bống tại đường Quang Trung – nơi locals hay mua ;cửa hàng cá bống Kim Hồng, Bắc Sơn Cô Lý – địa chỉ tham khảo tại TP Quảng Ngãi </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Ghé thăm Quảng Ngãi, bạn nhất định phải thử qua các món ăn làm từ cá bống sông Trà. Cá bống con nhỏ, có thịt rất ngon được đánh bắt ở sông Trà Khúc. Cá bống có thể chế biến thành nhiều món, nhưng ngon nhất vẫn là cá bống kho tiêu. Sau khi bắt cá bống, đem về làm sạch, rim cùng với mắm, đường, thêm ớt, tiêu cho keo lại. Món cá này thường được dùng để ăn kèm với cơm trắng hoặc cháo. 
+            </p>
+        </div>
+		<img src="cabong.jpg" alt="Cá bống sông Trà">
+    </div>
+	<div class="place" id="cumnum">
+        <div class="place-info">
+            <h3>Cúm núm Sa Huỳnh</h3>
+            <p class="address">Nhà hàng hải sản ở Sa Huỳnh – gần biển – nơi thường phục vụ cúm núm hấp/sốt ;các quán hải sản ven bãi biển Sa Huỳnh – nhiều địa chỉ bán món hấp dẫn ;chợ hải sản Sa Huỳnh – mua nguyên liệu tươi rồi đem nấu tại chỗ </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Cúm núm là tên gọi địa phương của người dân Sa Huỳnh về một loại cua sống sát bờ biển. Đây là loài động vật giáp xác, bề ngoài khá giống với loài cua, có lớp vỏ cứng, càng và chân màu vàng nhạt phớt vàng. Cúm núm giàu dinh dưỡng nên rất được yêu thích. Sau khi bắt cúm núm, nó sẽ được làm sạch và đem nướng với gia vị là đã có thể thưởng thức. Bên cạnh đó, nó còn được dùng để chế biến thành nhiều món ăn khác nhau như cúm núm hấp sả, cúm núm rang me… hoặc có thể dùng để thả lẩu. Đến Quảng Ngãi, bạn có thể thưởng thức cúm núm ở các nhà hàng tại thành phố Quảng Ngãi, Sa Huỳnh.
+            </p>
+        </div>
+		<img src="cumnum.jpg" alt="Cúm núm Sa Huỳnh">
+    </div>
+	<div class="place" id="mamnhum">
+        <div class="place-info">
+            <h3>Mắm nhum</h3>
+            <p class="address">Mắm nhum Minh Mai – thôn Châu Me, xã Phổ Châu, TX Đức Phổ;mắm nhum Châu Me – cùng khu vực Phổ Châu ;các cửa hàng đặc sản tại chợ Quảng Ngãi – bán mắm nhum đóng hộp </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+               Mắm nhum được làm từ nhum biển (cầu gai). Sau khi bắt nhum biển về, sẽ làm sạch, gỡ khỏi vỏ rồi trộn với muối và đem đi phơi nắng. Thời gian phơi tầm 15-20 ngày là sẽ có món mắm nhum cực kỳ thơm ngon. Mắm nhum có màu đỏ nhạt, đặc sệt và vị đậm đà. Bạn có thể dùng mắm nhum để ăn kèm với thịt heo luộc hay rau luộc. Mắm nhum để càng lâu, ăn sẽ càng ngon hơn.
+            </p>
+        </div>
+		<img src="mamnhum.jpg" alt="Mắm nhưm">
+    </div>
+	<div class="place" id="banhno">
+        <div class="place-info">
+            <h3>Bánh nổ</h3>
+            <p class="address">Bánh Việt – 257 Hùng Vương, TP Quảng Ngãi ;cơ sở bánh Thùy Trang – 68 Phan Chu Trinh, TP Quảng Ngãi ;các sạp bánh nổ ở chợ Quảng Ngãi – khu đặc sản </p>
+            <p style="
+    border-left:4px solid #5a2cff;
+    padding:10px 15px;
+    background:#f6f4ff;
+    border-radius:6px;
+">
+                Bánh nổ là món ăn đặc sản không thể thiếu trong các ngày Tết cổ truyền ở địa phương. Sở dĩ có cái tên bánh nổ vì khi nấu, những hạt nếp sẽ nổ bung ra rất đẹp mắt. Nguyên liệu để làm bánh nổ là nếp ngự, đường và gừng… Khi thưởng thức, bạn sẽ cảm nhận được độ giòn giòn, thơm ngon vị nếp, khiến bao thực khách phải mê mẩn.
+            </p>
+        </div>
+		<img src="banhno.webp" alt="Bánh nổ">
+    </div>
+	<section id="tomtat-wrapper">
+    <div id="tomtatmon" class="music-list">
+    <h2>📌 Bảng tóm tắt các món ăn </h2>
+
+    <table>
+        <tr>
+            <th>STT</th>
+            <th>Tên món ăn</th>
+            
+        </tr>
+
+        <tr class="summary-row" data-target="keoguong">
+            <td>1</td>
+            <td>Kẹo gương</td>
+            
+        </tr>
+
+        <tr class="summary-row" data-target="don">
+            <td>2</td>
+            <td>Các món ăn làm từ con don</td>
+           
+        </tr>
+
+        <tr class="summary-row" data-target="rambap">
+            <td>3</td>
+            <td>Ram bắp</td>
+           
+        </tr>
+
+        <tr class="summary-row" data-target="banhbo">
+            <td>4</td>
+            <td>Bánh bó</td>
+            
+        </tr>
+		<tr class="summary-row" data-target="bunca">
+            <td>5</td>
+            <td>Bún cá ngừ um</td>
+            
+        </tr>
+		<tr class="summary-row" data-target="toi">
+            <td>6</td>
+            <td>Tỏi Lý Sơn</td>
+            <
+        </tr>
+		<tr class="summary-row" data-target="cabong">
+            <td>7</td>
+            <td>Cá bống sông Trà kho</td>
+           
+        </tr>
+		<tr class="summary-row" data-target="cumnum">
+            <td>8</td>
+            <td>Cúm núm Sa Huỳnh </td>
+            
+        </tr>
+		<tr class="summary-row" data-target="mamnhum">
+            <td>9</td>
+            <td>Mắm nhum</td>
+            
+        </tr>
+		<tr class="summary-row" data-target="banhno">
+            <td>10</td>
+            <td>Bánh nổ</td>
+            
+        </tr>
+    </table>
+	</div>
+</section>
+</section>
+    <section id="lienhe">
+        <h2>Liên hệ</h2>
+        <p>Email: dulichquangngai1248@.com</p>
+        <p>Hotline: 18001248</p>
+        <p>Địa chỉ: Xã Lân Phong-Mộ Đức-Quảng Ngãi</p>
+    </section>
+
+    <footer>
+        <p>📩 Liên hệ:dulichquangngai1248@.com | ☎️ 18001248</p>
+        <p>© Du lịch Quảng Ngãi - All rights reserved</p>
+    </footer>
+	</div>
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const places = document.querySelectorAll(".place");
+
+    searchInput.addEventListener("input", function () {
+        const keyword = searchInput.value.toLowerCase().trim();
+
+        places.forEach(place => {
+            const text = place.innerText.toLowerCase();
+            place.style.display = text.includes(keyword) ? "flex" : "none";
+        });
+    });
+</script>
+<script>
+    document.querySelectorAll(".summary-row").forEach(row => {
+        row.addEventListener("click", function () {
+            const targetId = this.dataset.target;
+            const target = document.getElementById(targetId);
+
+            if (target) {
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            }
+        });
+    });
+</script>
+	</body>
+</html>
